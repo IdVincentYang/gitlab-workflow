@@ -1,0 +1,3 @@
+interface:
+  display_name: "GitLab Workflow"
+  short_description: "按团队写作规范处理 GitLab Issue、MR 和代码审查"
