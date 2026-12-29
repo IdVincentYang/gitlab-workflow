@@ -1,6 +1,6 @@
 ---
 name: gitlab-workflow
-description: 处理 GitLab Issue 和 Merge Request（MR）的查看、创建与编辑。用于 PR 评审和复审、更新评审会话标题、起草或发布评审备注、撰写 Bug 报告及 MR 标题和描述，以及核对 GitLab 操作边界。
+description: 处理 GitLab Issue 和 Merge Request（MR）的查看、创建与编辑。用于 PR 评审和复审、更新评审会话标题、起草或发布评审备注、撰写 Git 提交信息、Bug 报告及 MR 标题和描述，以及核对 GitLab 操作边界。
 ---
 
 # GitLab 工作流
@@ -61,6 +61,12 @@ description: 处理 GitLab Issue 和 Merge Request（MR）的查看、创建与�
 - Agent 对 GitLab MR 的操作限于查看、创建、编辑 MR，以及按用户授权发布或修改评审备注。
 - Agent 不合并 MR，不开启自动合并；不得通过 CLI、API、网页、合并队列或其他方式执行合并或安排自动合并。
 - 新建 MR 默认使用可评审状态，标题不加 `Draft:` 或 `WIP:`；用户明确要求草稿时才使用草稿。用户要求移除 Draft 时，同时核对实际草稿状态，不能只改显示文案。
+
+## Git 提交信息
+
+- 为 PR 创建或改写提交时，先读取目标项目的提交规范（如 `CONTRIBUTING.md`），按项目要求编写 subject 和 details。每条提交都要带上与本次改动有关的 PR 上下文，让读者只看 `git log` 就能理解为什么改、怎么改。
+- subject 用一句话点明受影响的功能和解决的问题。details 简述触发场景、原有行为及其影响，再说明这次提交如何解决问题。一个 PR 有多条提交时，每条只说明自己处理的部分。
+- 只保留问题背景和解决方案。省略讨论过程、评审往来、测试命令和验证结果。项目要求列出文件时，将文件名和对应改动写在一起，避免只罗列文件。
 
 ## MR 交付
 
