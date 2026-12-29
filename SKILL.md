@@ -1,6 +1,6 @@
 ---
 name: gitlab-workflow
-description: 处理 GitLab Issue 和 Merge Request（MR）的查看、创建、编辑与代码审查。用于撰写或改写 Bug 报告、MR 标题和描述，以及核对 GitLab 操作边界。
+description: 处理 GitLab Issue 和 Merge Request（MR）的查看、创建、编辑与代码审查。用于 GitLab PR 评审和复审、更新评审会话标题、撰写或改写 Bug 报告及 MR 标题和描述，以及核对 GitLab 操作边界。
 ---
 
 # GitLab 工作流
@@ -8,6 +8,13 @@ description: 处理 GitLab Issue 和 Merge Request（MR）的查看、创建、�
 - 需要操作 GitLab 时先读取官方 `glab` Skill，按其说明使用 CLI。
 - 先确认目标项目。个人 fork 向团队仓库提 MR 时，`origin` 对应个人 fork，`upstream` 对应团队仓库，核对源项目、源分支、目标项目和目标分支。用户提供的链接优先于当前仓库的默认远端；只有获得相应授权后才修改远端配置或推送。
 - 起草或审查时直接在对话中给出结果。只有用户授权发布或修改时才写入 GitLab。编辑前读取原文和已有讨论，保留无关内容、指派和状态，写入后核对结果并返回链接。
+
+## PR 评审会话标题
+
+- 在任何会话中开始评审、复审或切换 GitLab MR 时，自动调用 Codex 的 `set_thread_title`，只改当前会话的标题。格式为 `目标仓库名 !编号`，例如 `sdk-runtime-windows !115`。取目标项目路径的最后一段和 MR 的项目内编号（`iid`）。
+- 同时收到多个 MR 时，标题跟随正在评审的那个。切换到下一个时直接更新标题。
+- 评审会话尚在等用户提供 PR，或本轮评审已完成、取消且没有其他 PR 在评审时，将标题设为 `PR Review`。后续继续评审时再切回对应仓库名和编号。
+- 仅查看、创建或编辑 Issue、MR 时保留原会话标题。会话改名不涉及 GitLab 上的 MR 标题。
 
 ## GitLab MR 操作边界
 
